@@ -1,0 +1,87 @@
+{
+  "source": "OTRF Security-Datasets (Mordor), Sysmon/Security logs",
+  "window_seconds": 1.0,
+  "schema_note": "public Sysmon logs populate only the process/file/registry subset of edr-v1; entropy/read/HID features are unavailable and reported as a gap",
+  "supported_features": [
+    "n_events",
+    "event_rate",
+    "distinct_paths",
+    "n_file_create",
+    "n_file_modify",
+    "n_file_rename",
+    "n_file_delete",
+    "n_file_change",
+    "distinct_ext_written",
+    "n_child_proc",
+    "n_reg_write",
+    "n_startup_write"
+  ],
+  "unsupported_features": [
+    "file_entropy_mean",
+    "n_file_read",
+    "read_write_ratio",
+    "n_keystrokes",
+    "keystroke_rate",
+    "min_keystroke_interval_ms"
+  ],
+  "files": {
+    "empire_persistence_registry_modification_run_keys_standard_user_2020-09-04030609.json": {
+      "n_events_mapped": 13682,
+      "n_windows": 410,
+      "event_kind_counts": {
+        "reg_write": 13212,
+        "child_spawn": 120,
+        "file_create": 101,
+        "startup_write": 3,
+        "file_delete": 109,
+        "file_modify": 137
+      },
+      "startup_write_windows": 3,
+      "registry_heavy_windows": 146,
+      "persistence_signature_detected": true,
+      "supported_feature_coverage": {
+        "n_events": 1.0,
+        "event_rate": 1.0,
+        "distinct_paths": 0.812,
+        "n_file_create": 0.11,
+        "n_file_modify": 0.027,
+        "n_file_rename": 0.0,
+        "n_file_delete": 0.037,
+        "n_file_change": 0.149,
+        "distinct_ext_written": 0.132,
+        "n_child_proc": 0.293,
+        "n_reg_write": 0.746,
+        "n_startup_write": 0.007
+      },
+      "unsupported_features_no_signal": true
+    },
+    "empire_launcher_vbs_2020-09-04160940.json": {
+      "n_events_mapped": 512,
+      "n_windows": 43,
+      "event_kind_counts": {
+        "file_create": 22,
+        "reg_write": 483,
+        "child_spawn": 5,
+        "file_delete": 2
+      },
+      "startup_write_windows": 0,
+      "registry_heavy_windows": 13,
+      "persistence_signature_detected": false,
+      "supported_feature_coverage": {
+        "n_events": 1.0,
+        "event_rate": 1.0,
+        "distinct_paths": 0.93,
+        "n_file_create": 0.372,
+        "n_file_modify": 0.0,
+        "n_file_rename": 0.0,
+        "n_file_delete": 0.023,
+        "n_file_change": 0.372,
+        "distinct_ext_written": 0.256,
+        "n_child_proc": 0.116,
+        "n_reg_write": 0.744,
+        "n_startup_write": 0.0
+      },
+      "unsupported_features_no_signal": true
+    }
+  }
+}

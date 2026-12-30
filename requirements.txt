@@ -1,0 +1,9 @@
+numpy
+scipy
+scikit-learn
+pydantic
+PyYAML
+psutil
+# Optional: enables the XGBoost baseline in sage_edr/evaluation/baselines.py.
+# If not installed, that baseline is skipped and the others still run.
+xgboost

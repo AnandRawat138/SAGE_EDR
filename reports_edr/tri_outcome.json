@@ -1,0 +1,50 @@
+{
+  "trials_per_family": 40,
+  "note": "effect is achieved by the simulator in all cases (no prevention); the detector is accountable for the detect column, not the effect column",
+  "by_scenario": {
+    "ransom-fast-encrypt": {
+      "family": "ransomware",
+      "technique": "T1486",
+      "trials": 40,
+      "executed": 40,
+      "effect": 40,
+      "detected": 40,
+      "effect_rate": 1.0,
+      "detect_rate": 1.0,
+      "latency_median_s": 0.388
+    },
+    "spyware-collect-stage": {
+      "family": "spyware",
+      "technique": "T1005",
+      "trials": 40,
+      "executed": 40,
+      "effect": 40,
+      "detected": 40,
+      "effect_rate": 1.0,
+      "detect_rate": 1.0,
+      "latency_median_s": 0.338
+    },
+    "badusb-ducky": {
+      "family": "badusb",
+      "technique": "T1200",
+      "trials": 40,
+      "executed": 40,
+      "effect": 40,
+      "detected": 0,
+      "effect_rate": 1.0,
+      "detect_rate": 0.0,
+      "latency_median_s": null
+    },
+    "injection-persistence": {
+      "family": "injection",
+      "technique": "T1547",
+      "trials": 40,
+      "executed": 40,
+      "effect": 40,
+      "detected": 0,
+      "effect_rate": 1.0,
+      "detect_rate": 0.0,
+      "latency_median_s": null
+    }
+  }
+}

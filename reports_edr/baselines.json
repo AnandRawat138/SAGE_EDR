@@ -1,0 +1,210 @@
+{
+  "dataset": "reports_edr/dataset.json",
+  "counts": {
+    "train": {
+      "by_label": {
+        "badusb": 601,
+        "benign": 1439,
+        "injection": 427,
+        "ransomware": 488,
+        "spyware": 487
+      },
+      "benign_by_workload": {
+        "doc_editing": 234,
+        "coding": 274,
+        "software_build": 103,
+        "web_browsing": 128,
+        "media_playback": 82,
+        "spreadsheet": 208,
+        "email_client": 169,
+        "backup_sync": 91,
+        "archiving": 79,
+        "idle": 71
+      },
+      "total": 3442
+    },
+    "gateval": {
+      "by_label": {
+        "badusb": 363,
+        "benign": 920,
+        "injection": 258,
+        "ransomware": 295,
+        "spyware": 295
+      },
+      "benign_by_workload": {
+        "doc_editing": 142,
+        "coding": 170,
+        "software_build": 69,
+        "web_browsing": 84,
+        "media_playback": 49,
+        "spreadsheet": 141,
+        "email_client": 111,
+        "backup_sync": 55,
+        "archiving": 53,
+        "idle": 46
+      },
+      "total": 2131
+    },
+    "test": {
+      "by_label": {
+        "badusb": 480,
+        "benign": 1155,
+        "injection": 318,
+        "ransomware": 370,
+        "spyware": 374
+      },
+      "benign_by_workload": {
+        "doc_editing": 179,
+        "coding": 209,
+        "software_build": 91,
+        "web_browsing": 109,
+        "media_playback": 70,
+        "spreadsheet": 170,
+        "email_client": 143,
+        "backup_sync": 67,
+        "archiving": 70,
+        "idle": 47
+      },
+      "total": 2697
+    }
+  },
+  "have_xgboost": true,
+  "n_test": 2697,
+  "models": {
+    "static-rules": {
+      "precision": 0.8168,
+      "recall": 0.8619,
+      "f1": 0.8388,
+      "mcc": 0.6108,
+      "balanced_acc": 0.8019,
+      "fpr": 0.258,
+      "tp_fp_tn_fn": [
+        1329,
+        298,
+        857,
+        213
+      ],
+      "latency_ms_per_window": 0.0012
+    },
+    "logreg": {
+      "precision": 0.9567,
+      "recall": 0.9611,
+      "f1": 0.9589,
+      "mcc": 0.9038,
+      "balanced_acc": 0.9515,
+      "fpr": 0.058,
+      "tp_fp_tn_fn": [
+        1482,
+        67,
+        1088,
+        60
+      ],
+      "latency_ms_per_window": 0.2152
+    },
+    "random-forest": {
+      "precision": 0.9839,
+      "recall": 0.9935,
+      "f1": 0.9887,
+      "mcc": 0.9735,
+      "balanced_acc": 0.9859,
+      "fpr": 0.0216,
+      "tp_fp_tn_fn": [
+        1532,
+        25,
+        1130,
+        10
+      ],
+      "latency_ms_per_window": 0.1559
+    },
+    "xgboost": {
+      "precision": 0.984,
+      "recall": 0.9955,
+      "f1": 0.9897,
+      "mcc": 0.9758,
+      "balanced_acc": 0.9869,
+      "fpr": 0.0216,
+      "tp_fp_tn_fn": [
+        1535,
+        25,
+        1130,
+        7
+      ],
+      "latency_ms_per_window": 0.0655
+    },
+    "isolation-forest": {
+      "precision": 0.9779,
+      "recall": 0.6887,
+      "f1": 0.8082,
+      "mcc": 0.6739,
+      "balanced_acc": 0.834,
+      "fpr": 0.0208,
+      "tp_fp_tn_fn": [
+        1062,
+        24,
+        1131,
+        480
+      ],
+      "latency_ms_per_window": 0.102
+    },
+    "ocsvm": {
+      "precision": 0.9499,
+      "recall": 0.7257,
+      "f1": 0.8228,
+      "mcc": 0.673,
+      "balanced_acc": 0.8373,
+      "fpr": 0.0511,
+      "tp_fp_tn_fn": [
+        1119,
+        59,
+        1096,
+        423
+      ],
+      "latency_ms_per_window": 0.0064
+    },
+    "naive-self-training": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "mcc": 0.0,
+      "balanced_acc": 0.5,
+      "fpr": 0.0,
+      "tp_fp_tn_fn": [
+        0,
+        0,
+        1155,
+        1542
+      ],
+      "latency_ms_per_window": 0.091
+    },
+    "verified-retrain": {
+      "precision": 0.9771,
+      "recall": 0.9942,
+      "f1": 0.9855,
+      "mcc": 0.966,
+      "balanced_acc": 0.9815,
+      "fpr": 0.0312,
+      "tp_fp_tn_fn": [
+        1533,
+        36,
+        1119,
+        9
+      ],
+      "latency_ms_per_window": 0.1758
+    },
+    "SAGE-EDR": {
+      "precision": 1.0,
+      "recall": 0.4553,
+      "f1": 0.6257,
+      "mcc": 0.5134,
+      "balanced_acc": 0.7276,
+      "fpr": 0.0,
+      "tp_fp_tn_fn": [
+        702,
+        0,
+        1155,
+        840
+      ],
+      "latency_ms_per_window": 0.0798
+    }
+  }
+}

@@ -1,0 +1,261 @@
+{
+  "dataset": "reports_edr/dataset.json",
+  "floor": 0.7,
+  "order": [
+    "ransomware",
+    "spyware",
+    "badusb",
+    "injection"
+  ],
+  "detection_matrix": {
+    "ransomware": {
+      "1": 1.0,
+      "2": 1.0,
+      "3": 1.0,
+      "4": 1.0
+    },
+    "spyware": {
+      "1": 0.0,
+      "2": 0.9759,
+      "3": 0.9759,
+      "4": 0.9759
+    },
+    "badusb": {
+      "1": 0.0,
+      "2": 0.0,
+      "3": 1.0,
+      "4": 1.0
+    },
+    "injection": {
+      "1": 0.0,
+      "2": 0.0,
+      "3": 0.022,
+      "4": 1.0
+    }
+  },
+  "backward_transfer": 0.0,
+  "forgetting": 0.0,
+  "generations": [
+    {
+      "generation": 1,
+      "introduced": "ransomware",
+      "admitted_coverage": 1,
+      "window_f1_seen": 1.0,
+      "window_f1_all": 0.387,
+      "benign_fpr": 0.0,
+      "per_family": {
+        "ransomware": {
+          "gateval_rate": 0.993,
+          "gateval_lcb": 0.976,
+          "test_rate": 1.0,
+          "in_training": true,
+          "admitted": true
+        },
+        "spyware": {
+          "gateval_rate": 0.0,
+          "gateval_lcb": 0.0,
+          "test_rate": 0.0,
+          "in_training": false,
+          "admitted": false
+        },
+        "badusb": {
+          "gateval_rate": 0.0,
+          "gateval_lcb": 0.0,
+          "test_rate": 0.0,
+          "in_training": false,
+          "admitted": false
+        },
+        "injection": {
+          "gateval_rate": 0.0,
+          "gateval_lcb": 0.0,
+          "test_rate": 0.0,
+          "in_training": false,
+          "admitted": false
+        }
+      },
+      "acceptance_record": {
+        "paired_mcnemar_p": 6.28363963558109e-89,
+        "paired_pass": true,
+        "detection_rate": 0.993,
+        "wilson_lcb": 0.976,
+        "lcb_pass": true,
+        "detection_gain": 0.993,
+        "gain_pass": true,
+        "benign_fpr_point": 0.0,
+        "benign_fpr_ucb": 0.0042,
+        "fpr_pass": true,
+        "exec_valid": true,
+        "exec_pass": true,
+        "no_regression": true,
+        "operator_ok": true,
+        "accepted": true
+      }
+    },
+    {
+      "generation": 2,
+      "introduced": "spyware",
+      "admitted_coverage": 2,
+      "window_f1_seen": 0.9793,
+      "window_f1_all": 0.6394,
+      "benign_fpr": 0.019,
+      "per_family": {
+        "ransomware": {
+          "gateval_rate": 0.993,
+          "gateval_lcb": 0.976,
+          "test_rate": 1.0,
+          "in_training": true,
+          "admitted": true
+        },
+        "spyware": {
+          "gateval_rate": 0.983,
+          "gateval_lcb": 0.961,
+          "test_rate": 0.976,
+          "in_training": true,
+          "admitted": true
+        },
+        "badusb": {
+          "gateval_rate": 0.0,
+          "gateval_lcb": 0.0,
+          "test_rate": 0.0,
+          "in_training": false,
+          "admitted": false
+        },
+        "injection": {
+          "gateval_rate": 0.0,
+          "gateval_lcb": 0.0,
+          "test_rate": 0.0,
+          "in_training": false,
+          "admitted": false
+        }
+      },
+      "acceptance_record": {
+        "paired_mcnemar_p": 5.026911708464872e-88,
+        "paired_pass": true,
+        "detection_rate": 0.983,
+        "wilson_lcb": 0.961,
+        "lcb_pass": true,
+        "detection_gain": 0.983,
+        "gain_pass": true,
+        "benign_fpr_point": 0.0185,
+        "benign_fpr_ucb": 0.0294,
+        "fpr_pass": true,
+        "exec_valid": true,
+        "exec_pass": true,
+        "no_regression": true,
+        "operator_ok": true,
+        "accepted": true
+      }
+    },
+    {
+      "generation": 3,
+      "introduced": "badusb",
+      "admitted_coverage": 3,
+      "window_f1_seen": 0.9834,
+      "window_f1_all": 0.8741,
+      "benign_fpr": 0.0277,
+      "per_family": {
+        "ransomware": {
+          "gateval_rate": 0.993,
+          "gateval_lcb": 0.976,
+          "test_rate": 1.0,
+          "in_training": true,
+          "admitted": true
+        },
+        "spyware": {
+          "gateval_rate": 0.986,
+          "gateval_lcb": 0.966,
+          "test_rate": 0.976,
+          "in_training": true,
+          "admitted": true
+        },
+        "badusb": {
+          "gateval_rate": 1.0,
+          "gateval_lcb": 0.99,
+          "test_rate": 1.0,
+          "in_training": true,
+          "admitted": true
+        },
+        "injection": {
+          "gateval_rate": 0.027,
+          "gateval_lcb": 0.013,
+          "test_rate": 0.022,
+          "in_training": false,
+          "admitted": false
+        }
+      },
+      "acceptance_record": {
+        "paired_mcnemar_p": 5.3224498000101884e-110,
+        "paired_pass": true,
+        "detection_rate": 1.0,
+        "wilson_lcb": 0.99,
+        "lcb_pass": true,
+        "detection_gain": 1.0,
+        "gain_pass": true,
+        "benign_fpr_point": 0.0217,
+        "benign_fpr_ucb": 0.0333,
+        "fpr_pass": true,
+        "exec_valid": true,
+        "exec_pass": true,
+        "no_regression": true,
+        "operator_ok": true,
+        "accepted": true
+      }
+    },
+    {
+      "generation": 4,
+      "introduced": "injection",
+      "admitted_coverage": 4,
+      "window_f1_seen": 0.9855,
+      "window_f1_all": 0.9855,
+      "benign_fpr": 0.0312,
+      "per_family": {
+        "ransomware": {
+          "gateval_rate": 0.993,
+          "gateval_lcb": 0.976,
+          "test_rate": 1.0,
+          "in_training": true,
+          "admitted": true
+        },
+        "spyware": {
+          "gateval_rate": 0.986,
+          "gateval_lcb": 0.966,
+          "test_rate": 0.976,
+          "in_training": true,
+          "admitted": true
+        },
+        "badusb": {
+          "gateval_rate": 1.0,
+          "gateval_lcb": 0.99,
+          "test_rate": 1.0,
+          "in_training": true,
+          "admitted": true
+        },
+        "injection": {
+          "gateval_rate": 0.992,
+          "gateval_lcb": 0.972,
+          "test_rate": 1.0,
+          "in_training": true,
+          "admitted": true
+        }
+      },
+      "acceptance_record": {
+        "paired_mcnemar_p": 1.105429575052089e-75,
+        "paired_pass": true,
+        "detection_rate": 0.992,
+        "wilson_lcb": 0.972,
+        "lcb_pass": true,
+        "detection_gain": 0.965,
+        "gain_pass": true,
+        "benign_fpr_point": 0.025,
+        "benign_fpr_ucb": 0.0372,
+        "fpr_pass": true,
+        "exec_valid": true,
+        "exec_pass": true,
+        "no_regression": true,
+        "operator_ok": true,
+        "accepted": true
+      }
+    }
+  ],
+  "note": "acceptance on gateval split, reporting on test split; no split used for both"
+}

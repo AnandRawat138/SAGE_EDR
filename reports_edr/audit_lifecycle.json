@@ -1,0 +1,57 @@
+{
+  "integrity": {
+    "untampered": {
+      "valid": true,
+      "broken_at": null
+    },
+    "modified_record": {
+      "valid": false,
+      "broken_at": 20,
+      "target": 20
+    },
+    "deleted_record": {
+      "valid": false,
+      "broken_at": 21,
+      "target": 20
+    },
+    "reordered_records": {
+      "valid": false,
+      "broken_at": 21,
+      "target": 20
+    },
+    "forged_append": {
+      "valid": false,
+      "broken_at": 40
+    },
+    "detection_rate": 1.0
+  },
+  "rollback": {
+    "rollback_success": true,
+    "v1_hash": "cdf8ab5f8ef9",
+    "v2_hash": "2d3d7aa24301",
+    "version_consistent": true
+  },
+  "cost": {
+    "10": {
+      "verify_ms": 0.052,
+      "bytes": 2055,
+      "bytes_per_entry": 205.5
+    },
+    "100": {
+      "verify_ms": 0.494,
+      "bytes": 20840,
+      "bytes_per_entry": 208.4
+    },
+    "1000": {
+      "verify_ms": 5.041,
+      "bytes": 212846,
+      "bytes_per_entry": 212.8
+    },
+    "10000": {
+      "verify_ms": 49.286,
+      "bytes": 2159584,
+      "bytes_per_entry": 216.0
+    }
+  },
+  "note": "tamper-evident: alteration is detected on verification, not prevented"
+}

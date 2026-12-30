@@ -1,0 +1,1590 @@
+{
+  "generated_at": "2026-12-18T05:57:27Z",
+  "environment": {
+    "python": "3.12.7",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "sklearn": "1.9.1",
+    "numpy": "2.5.4",
+    "cpu_count": 16,
+    "config_hash": "4f0e31d2075ec0d8add757ea9cbe45145285823c0bbfca502006ffe22035cb27"
+  },
+  "scope": {
+    "lab": "isolated sandbox + passive endpoint sensors + benign simulators",
+    "operator": "scripted (operator:edr-demo-script); rule-feature per family fixed in advance",
+    "trials_per_phase": 30,
+    "benign_rounds_per_phase": 24,
+    "window_seconds": 1.0,
+    "no_real_malware": true
+  },
+  "seeds": [
+    20261218,
+    20261219,
+    20261220
+  ],
+  "runs": [
+    {
+      "seed": 20261218,
+      "schema": {
+        "schema_version": "edr-v1",
+        "schema_hash": "985c8d38bbe78c87f835824dca0204ebcd8a1c10fb6dfce8100544b94a31b182",
+        "features": [
+          "n_events",
+          "event_rate",
+          "distinct_paths",
+          "n_file_create",
+          "n_file_modify",
+          "n_file_rename",
+          "n_file_delete",
+          "n_file_change",
+          "file_entropy_mean",
+          "distinct_ext_written",
+          "n_file_read",
+          "read_write_ratio",
+          "n_child_proc",
+          "n_keystrokes",
+          "keystroke_rate",
+          "min_keystroke_interval_ms",
+          "n_reg_write",
+          "n_startup_write"
+        ]
+      },
+      "log": [
+        "[seed 20261218] bootstrap v1 (benign-only RF), hash e6fcf02e0fdb",
+        "[seed 20261218] ransomware: baseline 0/30 -> candidate 30/30; rule file_entropy_mean>=5.5; ACCEPTED (FPR 0.0)",
+        "[seed 20261218] spyware: baseline 0/30 -> candidate 30/30; rule n_file_read>=3.0; ACCEPTED (FPR 0.0)",
+        "[seed 20261218] badusb: candidate REJECTED {'mcnemar_p': 1.52587890625e-05, 'mcnemar_pass': True, 'detection_gain': 0.533, 'gain_pass': True, 'detection_rate': 0.533, 'detection_lcb': 0.361, 'lcb_pass': False, 'benign_fpr': 0.0, 'fpr_pass': True, 'exec_fail_rate': 0.0, 'exec_pass': True, 'operator_ok': True}",
+        "[seed 20261218] injection: candidate REJECTED {'mcnemar_p': 2.9802322387695312e-08, 'mcnemar_pass': True, 'detection_gain': 0.833, 'gain_pass': True, 'detection_rate': 0.833, 'detection_lcb': 0.664, 'lcb_pass': False, 'benign_fpr': 0.0, 'fpr_pass': True, 'exec_fail_rate': 0.0, 'exec_pass': True, 'operator_ok': True}"
+      ],
+      "cases": [
+        {
+          "scenario": "ransom-fast-encrypt",
+          "family": "ransomware",
+          "criteria_hash": "6084ec5e19351ac753243104c1766731de8644b1d1e66b2d014055bf4de1d239",
+          "rule": {
+            "id": "RANSOM_ENTROPY",
+            "feature": "file_entropy_mean",
+            "threshold": 5.5
+          },
+          "baseline_detect": 0,
+          "candidate_detect": 30,
+          "n_trials": 30,
+          "decision": {
+            "passed": true,
+            "checks": {
+              "mcnemar_p": 9.313225746154785e-10,
+              "mcnemar_pass": true,
+              "detection_gain": 1.0,
+              "gain_pass": true,
+              "detection_rate": 1.0,
+              "detection_lcb": 0.886,
+              "lcb_pass": true,
+              "benign_fpr": 0.0,
+              "fpr_pass": true,
+              "exec_fail_rate": 0.0,
+              "exec_pass": true,
+              "operator_ok": true
+            },
+            "criteria_hash": "6084ec5e19351ac753243104c1766731de8644b1d1e66b2d014055bf4de1d239"
+          }
+        },
+        {
+          "scenario": "spyware-collect-stage",
+          "family": "spyware",
+          "criteria_hash": "6084ec5e19351ac753243104c1766731de8644b1d1e66b2d014055bf4de1d239",
+          "rule": {
+            "id": "SPYWARE_READS",
+            "feature": "n_file_read",
+            "threshold": 3.0
+          },
+          "baseline_detect": 0,
+          "candidate_detect": 30,
+          "n_trials": 30,
+          "decision": {
+            "passed": true,
+            "checks": {
+              "mcnemar_p": 9.313225746154785e-10,
+              "mcnemar_pass": true,
+              "detection_gain": 1.0,
+              "gain_pass": true,
+              "detection_rate": 1.0,
+              "detection_lcb": 0.886,
+              "lcb_pass": true,
+              "benign_fpr": 0.0,
+              "fpr_pass": true,
+              "exec_fail_rate": 0.0,
+              "exec_pass": true,
+              "operator_ok": true
+            },
+            "criteria_hash": "6084ec5e19351ac753243104c1766731de8644b1d1e66b2d014055bf4de1d239"
+          }
+        },
+        {
+          "scenario": "badusb-ducky",
+          "family": "badusb",
+          "criteria_hash": "6084ec5e19351ac753243104c1766731de8644b1d1e66b2d014055bf4de1d239",
+          "rule": {
+            "id": "BADUSB_KEYRATE",
+            "feature": "keystroke_rate",
+            "threshold": 50.0
+          },
+          "baseline_detect": 0,
+          "candidate_detect": 16,
+          "n_trials": 30,
+          "decision": {
+            "passed": false,
+            "checks": {
+              "mcnemar_p": 1.52587890625e-05,
+              "mcnemar_pass": true,
+              "detection_gain": 0.533,
+              "gain_pass": true,
+              "detection_rate": 0.533,
+              "detection_lcb": 0.361,
+              "lcb_pass": false,
+              "benign_fpr": 0.0,
+              "fpr_pass": true,
+              "exec_fail_rate": 0.0,
+              "exec_pass": true,
+              "operator_ok": true
+            },
+            "criteria_hash": "6084ec5e19351ac753243104c1766731de8644b1d1e66b2d014055bf4de1d239"
+          }
+        },
+        {
+          "scenario": "injection-persistence",
+          "family": "injection",
+          "criteria_hash": "6084ec5e19351ac753243104c1766731de8644b1d1e66b2d014055bf4de1d239",
+          "rule": {
+            "id": "INJECT_CHILDREN",
+            "feature": "n_child_proc",
+            "threshold": 3.75
+          },
+          "baseline_detect": 0,
+          "candidate_detect": 25,
+          "n_trials": 30,
+          "decision": {
+            "passed": false,
+            "checks": {
+              "mcnemar_p": 2.9802322387695312e-08,
+              "mcnemar_pass": true,
+              "detection_gain": 0.833,
+              "gain_pass": true,
+              "detection_rate": 0.833,
+              "detection_lcb": 0.664,
+              "lcb_pass": false,
+              "benign_fpr": 0.0,
+              "fpr_pass": true,
+              "exec_fail_rate": 0.0,
+              "exec_pass": true,
+              "operator_ok": true
+            },
+            "criteria_hash": "6084ec5e19351ac753243104c1766731de8644b1d1e66b2d014055bf4de1d239"
+          }
+        }
+      ],
+      "final_test": {
+        "n_windows": 225,
+        "label_counts": {
+          "badusb": 42,
+          "benign": 64,
+          "injection": 36,
+          "ransomware": 43,
+          "spyware": 40
+        },
+        "versions": {
+          "v1-baseline": {
+            "bundle_hash": "e6fcf02e0fdb8690a673a7eacd066f543214d494bc8c76f9c2e44f82f07d9324",
+            "status": "active",
+            "rules": [],
+            "window": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "fpr": 0.0,
+              "tp_fp_tn_fn": [
+                0,
+                0,
+                64,
+                161
+              ]
+            },
+            "benign_window_fpr": 0.0,
+            "benign_windows": 64,
+            "per_scenario": {
+              "ransom-fast-encrypt": {
+                "family": "ransomware",
+                "technique": "T1486",
+                "detected": 0,
+                "n": 30,
+                "rate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.114
+                ],
+                "latency_median_s": null
+              },
+              "spyware-collect-stage": {
+                "family": "spyware",
+                "technique": "T1005",
+                "detected": 0,
+                "n": 30,
+                "rate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.114
+                ],
+                "latency_median_s": null
+              },
+              "badusb-ducky": {
+                "family": "badusb",
+                "technique": "T1200",
+                "detected": 0,
+                "n": 30,
+                "rate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.114
+                ],
+                "latency_median_s": null
+              },
+              "injection-persistence": {
+                "family": "injection",
+                "technique": "T1547",
+                "detected": 0,
+                "n": 30,
+                "rate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.114
+                ],
+                "latency_median_s": null
+              }
+            },
+            "cost": {
+              "eval_s": 0.011,
+              "ms_per_window": 0.048
+            }
+          },
+          "v-evolved": {
+            "bundle_hash": "5b32f95bd1468d8e8d66c8c3f1afea5451d7aa592fb7e72a9656fd9959b92b9b",
+            "status": "active",
+            "rules": [
+              "RANSOM_ENTROPY:file_entropy_mean>=5.5",
+              "SPYWARE_READS:n_file_read>=3.0"
+            ],
+            "window": {
+              "precision": 1.0,
+              "recall": 0.4969,
+              "f1": 0.6639,
+              "fpr": 0.0,
+              "tp_fp_tn_fn": [
+                80,
+                0,
+                64,
+                81
+              ]
+            },
+            "benign_window_fpr": 0.0,
+            "benign_windows": 64,
+            "per_scenario": {
+              "ransom-fast-encrypt": {
+                "family": "ransomware",
+                "technique": "T1486",
+                "detected": 30,
+                "n": 30,
+                "rate": 1.0,
+                "ci95": [
+                  0.886,
+                  1.0
+                ],
+                "latency_median_s": 0.414
+              },
+              "spyware-collect-stage": {
+                "family": "spyware",
+                "technique": "T1005",
+                "detected": 30,
+                "n": 30,
+                "rate": 1.0,
+                "ci95": [
+                  0.886,
+                  1.0
+                ],
+                "latency_median_s": 0.334
+              },
+              "badusb-ducky": {
+                "family": "badusb",
+                "technique": "T1200",
+                "detected": 0,
+                "n": 30,
+                "rate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.114
+                ],
+                "latency_median_s": null
+              },
+              "injection-persistence": {
+                "family": "injection",
+                "technique": "T1547",
+                "detected": 0,
+                "n": 30,
+                "rate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.114
+                ],
+                "latency_median_s": null
+              }
+            },
+            "cost": {
+              "eval_s": 0.011,
+              "ms_per_window": 0.049
+            }
+          },
+          "ABL-self-training": {
+            "bundle_hash": "c62e33a411db14330ed318b07785c647b430ba5a4fce53e226760441770cb9ae",
+            "status": "candidate",
+            "rules": [],
+            "window": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "fpr": 0.0,
+              "tp_fp_tn_fn": [
+                0,
+                0,
+                64,
+                161
+              ]
+            },
+            "benign_window_fpr": 0.0,
+            "benign_windows": 64,
+            "per_scenario": {
+              "ransom-fast-encrypt": {
+                "family": "ransomware",
+                "technique": "T1486",
+                "detected": 0,
+                "n": 30,
+                "rate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.114
+                ],
+                "latency_median_s": null
+              },
+              "spyware-collect-stage": {
+                "family": "spyware",
+                "technique": "T1005",
+                "detected": 0,
+                "n": 30,
+                "rate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.114
+                ],
+                "latency_median_s": null
+              },
+              "badusb-ducky": {
+                "family": "badusb",
+                "technique": "T1200",
+                "detected": 0,
+                "n": 30,
+                "rate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.114
+                ],
+                "latency_median_s": null
+              },
+              "injection-persistence": {
+                "family": "injection",
+                "technique": "T1547",
+                "detected": 0,
+                "n": 30,
+                "rate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.114
+                ],
+                "latency_median_s": null
+              }
+            },
+            "cost": {
+              "eval_s": 0.011,
+              "ms_per_window": 0.048
+            }
+          },
+          "ABL-verified-retrain": {
+            "bundle_hash": "37547c8965f09f972b8871fc981e76ec0fc820c57094cac19ea4b95d45f51b72",
+            "status": "candidate",
+            "rules": [],
+            "window": {
+              "precision": 0.9695,
+              "recall": 0.9876,
+              "f1": 0.9785,
+              "fpr": 0.0781,
+              "tp_fp_tn_fn": [
+                159,
+                5,
+                59,
+                2
+              ]
+            },
+            "benign_window_fpr": 0.0781,
+            "benign_windows": 64,
+            "per_scenario": {
+              "ransom-fast-encrypt": {
+                "family": "ransomware",
+                "technique": "T1486",
+                "detected": 30,
+                "n": 30,
+                "rate": 1.0,
+                "ci95": [
+                  0.886,
+                  1.0
+                ],
+                "latency_median_s": 0.414
+              },
+              "spyware-collect-stage": {
+                "family": "spyware",
+                "technique": "T1005",
+                "detected": 30,
+                "n": 30,
+                "rate": 1.0,
+                "ci95": [
+                  0.886,
+                  1.0
+                ],
+                "latency_median_s": 0.334
+              },
+              "badusb-ducky": {
+                "family": "badusb",
+                "technique": "T1200",
+                "detected": 30,
+                "n": 30,
+                "rate": 1.0,
+                "ci95": [
+                  0.886,
+                  1.0
+                ],
+                "latency_median_s": 0.335
+              },
+              "injection-persistence": {
+                "family": "injection",
+                "technique": "T1547",
+                "detected": 30,
+                "n": 30,
+                "rate": 1.0,
+                "ci95": [
+                  0.886,
+                  1.0
+                ],
+                "latency_median_s": 0.324
+              }
+            },
+            "cost": {
+              "eval_s": 0.012,
+              "ms_per_window": 0.053
+            }
+          }
+        },
+        "mcnemar_evolved_vs_v1": {
+          "ransom-fast-encrypt": {
+            "b_candidate_only": 30,
+            "c_baseline_only": 0,
+            "discordant": 30,
+            "p_value": 9.313225746154785e-10,
+            "alternative": "greater"
+          },
+          "spyware-collect-stage": {
+            "b_candidate_only": 30,
+            "c_baseline_only": 0,
+            "discordant": 30,
+            "p_value": 9.313225746154785e-10,
+            "alternative": "greater"
+          },
+          "badusb-ducky": {
+            "b_candidate_only": 0,
+            "c_baseline_only": 0,
+            "discordant": 0,
+            "p_value": 1.0,
+            "alternative": "greater"
+          },
+          "injection-persistence": {
+            "b_candidate_only": 0,
+            "c_baseline_only": 0,
+            "discordant": 0,
+            "p_value": 1.0,
+            "alternative": "greater"
+          }
+        },
+        "rss_mb": 174.5
+      },
+      "audit_chain": {
+        "valid": true,
+        "entries_checked": 13,
+        "head": "5dcfc75189323739fc7cd4c0775b53748b648901cdc15e239dcb9dbcb194891d"
+      },
+      "audit_tamper_test": {
+        "performed": true,
+        "modified_entry": 6,
+        "detected": true,
+        "broken_at": 6
+      },
+      "n_ledger_entries": 13
+    },
+    {
+      "seed": 20261219,
+      "schema": {
+        "schema_version": "edr-v1",
+        "schema_hash": "985c8d38bbe78c87f835824dca0204ebcd8a1c10fb6dfce8100544b94a31b182",
+        "features": [
+          "n_events",
+          "event_rate",
+          "distinct_paths",
+          "n_file_create",
+          "n_file_modify",
+          "n_file_rename",
+          "n_file_delete",
+          "n_file_change",
+          "file_entropy_mean",
+          "distinct_ext_written",
+          "n_file_read",
+          "read_write_ratio",
+          "n_child_proc",
+          "n_keystrokes",
+          "keystroke_rate",
+          "min_keystroke_interval_ms",
+          "n_reg_write",
+          "n_startup_write"
+        ]
+      },
+      "log": [
+        "[seed 20261219] bootstrap v1 (benign-only RF), hash 29f9441605d7",
+        "[seed 20261219] ransomware: baseline 0/30 -> candidate 30/30; rule file_entropy_mean>=5.5; ACCEPTED (FPR 0.0)",
+        "[seed 20261219] spyware: baseline 0/30 -> candidate 30/30; rule n_file_read>=3.0; ACCEPTED (FPR 0.0)",
+        "[seed 20261219] badusb: candidate REJECTED {'mcnemar_p': 7.62939453125e-06, 'mcnemar_pass': True, 'detection_gain': 0.567, 'gain_pass': True, 'detection_rate': 0.567, 'detection_lcb': 0.392, 'lcb_pass': False, 'benign_fpr': 0.0, 'fpr_pass': True, 'exec_fail_rate': 0.0, 'exec_pass': True, 'operator_ok': True}",
+        "[seed 20261219] injection: candidate REJECTED {'mcnemar_p': 5.960464477539063e-08, 'mcnemar_pass': True, 'detection_gain': 0.8, 'gain_pass': True, 'detection_rate': 0.8, 'detection_lcb': 0.627, 'lcb_pass': False, 'benign_fpr': 0.0, 'fpr_pass': True, 'exec_fail_rate': 0.0, 'exec_pass': True, 'operator_ok': True}"
+      ],
+      "cases": [
+        {
+          "scenario": "ransom-fast-encrypt",
+          "family": "ransomware",
+          "criteria_hash": "6084ec5e19351ac753243104c1766731de8644b1d1e66b2d014055bf4de1d239",
+          "rule": {
+            "id": "RANSOM_ENTROPY",
+            "feature": "file_entropy_mean",
+            "threshold": 5.5
+          },
+          "baseline_detect": 0,
+          "candidate_detect": 30,
+          "n_trials": 30,
+          "decision": {
+            "passed": true,
+            "checks": {
+              "mcnemar_p": 9.313225746154785e-10,
+              "mcnemar_pass": true,
+              "detection_gain": 1.0,
+              "gain_pass": true,
+              "detection_rate": 1.0,
+              "detection_lcb": 0.886,
+              "lcb_pass": true,
+              "benign_fpr": 0.0,
+              "fpr_pass": true,
+              "exec_fail_rate": 0.0,
+              "exec_pass": true,
+              "operator_ok": true
+            },
+            "criteria_hash": "6084ec5e19351ac753243104c1766731de8644b1d1e66b2d014055bf4de1d239"
+          }
+        },
+        {
+          "scenario": "spyware-collect-stage",
+          "family": "spyware",
+          "criteria_hash": "6084ec5e19351ac753243104c1766731de8644b1d1e66b2d014055bf4de1d239",
+          "rule": {
+            "id": "SPYWARE_READS",
+            "feature": "n_file_read",
+            "threshold": 3.0
+          },
+          "baseline_detect": 0,
+          "candidate_detect": 30,
+          "n_trials": 30,
+          "decision": {
+            "passed": true,
+            "checks": {
+              "mcnemar_p": 9.313225746154785e-10,
+              "mcnemar_pass": true,
+              "detection_gain": 1.0,
+              "gain_pass": true,
+              "detection_rate": 1.0,
+              "detection_lcb": 0.886,
+              "lcb_pass": true,
+              "benign_fpr": 0.0,
+              "fpr_pass": true,
+              "exec_fail_rate": 0.0,
+              "exec_pass": true,
+              "operator_ok": true
+            },
+            "criteria_hash": "6084ec5e19351ac753243104c1766731de8644b1d1e66b2d014055bf4de1d239"
+          }
+        },
+        {
+          "scenario": "badusb-ducky",
+          "family": "badusb",
+          "criteria_hash": "6084ec5e19351ac753243104c1766731de8644b1d1e66b2d014055bf4de1d239",
+          "rule": {
+            "id": "BADUSB_KEYRATE",
+            "feature": "keystroke_rate",
+            "threshold": 50.0
+          },
+          "baseline_detect": 0,
+          "candidate_detect": 17,
+          "n_trials": 30,
+          "decision": {
+            "passed": false,
+            "checks": {
+              "mcnemar_p": 7.62939453125e-06,
+              "mcnemar_pass": true,
+              "detection_gain": 0.567,
+              "gain_pass": true,
+              "detection_rate": 0.567,
+              "detection_lcb": 0.392,
+              "lcb_pass": false,
+              "benign_fpr": 0.0,
+              "fpr_pass": true,
+              "exec_fail_rate": 0.0,
+              "exec_pass": true,
+              "operator_ok": true
+            },
+            "criteria_hash": "6084ec5e19351ac753243104c1766731de8644b1d1e66b2d014055bf4de1d239"
+          }
+        },
+        {
+          "scenario": "injection-persistence",
+          "family": "injection",
+          "criteria_hash": "6084ec5e19351ac753243104c1766731de8644b1d1e66b2d014055bf4de1d239",
+          "rule": {
+            "id": "INJECT_CHILDREN",
+            "feature": "n_child_proc",
+            "threshold": 3.75
+          },
+          "baseline_detect": 0,
+          "candidate_detect": 24,
+          "n_trials": 30,
+          "decision": {
+            "passed": false,
+            "checks": {
+              "mcnemar_p": 5.960464477539063e-08,
+              "mcnemar_pass": true,
+              "detection_gain": 0.8,
+              "gain_pass": true,
+              "detection_rate": 0.8,
+              "detection_lcb": 0.627,
+              "lcb_pass": false,
+              "benign_fpr": 0.0,
+              "fpr_pass": true,
+              "exec_fail_rate": 0.0,
+              "exec_pass": true,
+              "operator_ok": true
+            },
+            "criteria_hash": "6084ec5e19351ac753243104c1766731de8644b1d1e66b2d014055bf4de1d239"
+          }
+        }
+      ],
+      "final_test": {
+        "n_windows": 233,
+        "label_counts": {
+          "badusb": 48,
+          "benign": 65,
+          "injection": 36,
+          "ransomware": 42,
+          "spyware": 42
+        },
+        "versions": {
+          "v1-baseline": {
+            "bundle_hash": "29f9441605d7f9c0897117b26fa6cfc0f007faea2dfaba863951e63280ff35c4",
+            "status": "active",
+            "rules": [],
+            "window": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "fpr": 0.0,
+              "tp_fp_tn_fn": [
+                0,
+                0,
+                65,
+                168
+              ]
+            },
+            "benign_window_fpr": 0.0,
+            "benign_windows": 65,
+            "per_scenario": {
+              "ransom-fast-encrypt": {
+                "family": "ransomware",
+                "technique": "T1486",
+                "detected": 0,
+                "n": 30,
+                "rate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.114
+                ],
+                "latency_median_s": null
+              },
+              "spyware-collect-stage": {
+                "family": "spyware",
+                "technique": "T1005",
+                "detected": 0,
+                "n": 30,
+                "rate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.114
+                ],
+                "latency_median_s": null
+              },
+              "badusb-ducky": {
+                "family": "badusb",
+                "technique": "T1200",
+                "detected": 0,
+                "n": 30,
+                "rate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.114
+                ],
+                "latency_median_s": null
+              },
+              "injection-persistence": {
+                "family": "injection",
+                "technique": "T1547",
+                "detected": 0,
+                "n": 30,
+                "rate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.114
+                ],
+                "latency_median_s": null
+              }
+            },
+            "cost": {
+              "eval_s": 0.011,
+              "ms_per_window": 0.046
+            }
+          },
+          "v-evolved": {
+            "bundle_hash": "a5cf53f504ec2b404ce16aa7b5e5a9c250d3f0e84b743b09a51e8c621c4700c7",
+            "status": "active",
+            "rules": [
+              "RANSOM_ENTROPY:file_entropy_mean>=5.5",
+              "SPYWARE_READS:n_file_read>=3.0"
+            ],
+            "window": {
+              "precision": 1.0,
+              "recall": 0.4881,
+              "f1": 0.656,
+              "fpr": 0.0,
+              "tp_fp_tn_fn": [
+                82,
+                0,
+                65,
+                86
+              ]
+            },
+            "benign_window_fpr": 0.0,
+            "benign_windows": 65,
+            "per_scenario": {
+              "ransom-fast-encrypt": {
+                "family": "ransomware",
+                "technique": "T1486",
+                "detected": 30,
+                "n": 30,
+                "rate": 1.0,
+                "ci95": [
+                  0.886,
+                  1.0
+                ],
+                "latency_median_s": 0.397
+              },
+              "spyware-collect-stage": {
+                "family": "spyware",
+                "technique": "T1005",
+                "detected": 30,
+                "n": 30,
+                "rate": 1.0,
+                "ci95": [
+                  0.886,
+                  1.0
+                ],
+                "latency_median_s": 0.331
+              },
+              "badusb-ducky": {
+                "family": "badusb",
+                "technique": "T1200",
+                "detected": 0,
+                "n": 30,
+                "rate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.114
+                ],
+                "latency_median_s": null
+              },
+              "injection-persistence": {
+                "family": "injection",
+                "technique": "T1547",
+                "detected": 0,
+                "n": 30,
+                "rate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.114
+                ],
+                "latency_median_s": null
+              }
+            },
+            "cost": {
+              "eval_s": 0.011,
+              "ms_per_window": 0.046
+            }
+          },
+          "ABL-self-training": {
+            "bundle_hash": "3a56001eb7e7beaf9bfd08198c2ffabcad83e72fe407a7b06818c899e40c5dd9",
+            "status": "candidate",
+            "rules": [],
+            "window": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "fpr": 0.0,
+              "tp_fp_tn_fn": [
+                0,
+                0,
+                65,
+                168
+              ]
+            },
+            "benign_window_fpr": 0.0,
+            "benign_windows": 65,
+            "per_scenario": {
+              "ransom-fast-encrypt": {
+                "family": "ransomware",
+                "technique": "T1486",
+                "detected": 0,
+                "n": 30,
+                "rate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.114
+                ],
+                "latency_median_s": null
+              },
+              "spyware-collect-stage": {
+                "family": "spyware",
+                "technique": "T1005",
+                "detected": 0,
+                "n": 30,
+                "rate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.114
+                ],
+                "latency_median_s": null
+              },
+              "badusb-ducky": {
+                "family": "badusb",
+                "technique": "T1200",
+                "detected": 0,
+                "n": 30,
+                "rate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.114
+                ],
+                "latency_median_s": null
+              },
+              "injection-persistence": {
+                "family": "injection",
+                "technique": "T1547",
+                "detected": 0,
+                "n": 30,
+                "rate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.114
+                ],
+                "latency_median_s": null
+              }
+            },
+            "cost": {
+              "eval_s": 0.011,
+              "ms_per_window": 0.047
+            }
+          },
+          "ABL-verified-retrain": {
+            "bundle_hash": "7ddfd555de7adffbf993c2accf7404f63de77bc831b33bcd6d6d0fd6a7dde735",
+            "status": "candidate",
+            "rules": [],
+            "window": {
+              "precision": 1.0,
+              "recall": 0.9881,
+              "f1": 0.994,
+              "fpr": 0.0,
+              "tp_fp_tn_fn": [
+                166,
+                0,
+                65,
+                2
+              ]
+            },
+            "benign_window_fpr": 0.0,
+            "benign_windows": 65,
+            "per_scenario": {
+              "ransom-fast-encrypt": {
+                "family": "ransomware",
+                "technique": "T1486",
+                "detected": 30,
+                "n": 30,
+                "rate": 1.0,
+                "ci95": [
+                  0.886,
+                  1.0
+                ],
+                "latency_median_s": 0.397
+              },
+              "spyware-collect-stage": {
+                "family": "spyware",
+                "technique": "T1005",
+                "detected": 30,
+                "n": 30,
+                "rate": 1.0,
+                "ci95": [
+                  0.886,
+                  1.0
+                ],
+                "latency_median_s": 0.331
+              },
+              "badusb-ducky": {
+                "family": "badusb",
+                "technique": "T1200",
+                "detected": 30,
+                "n": 30,
+                "rate": 1.0,
+                "ci95": [
+                  0.886,
+                  1.0
+                ],
+                "latency_median_s": 0.328
+              },
+              "injection-persistence": {
+                "family": "injection",
+                "technique": "T1547",
+                "detected": 30,
+                "n": 30,
+                "rate": 1.0,
+                "ci95": [
+                  0.886,
+                  1.0
+                ],
+                "latency_median_s": 0.356
+              }
+            },
+            "cost": {
+              "eval_s": 0.012,
+              "ms_per_window": 0.053
+            }
+          }
+        },
+        "mcnemar_evolved_vs_v1": {
+          "ransom-fast-encrypt": {
+            "b_candidate_only": 30,
+            "c_baseline_only": 0,
+            "discordant": 30,
+            "p_value": 9.313225746154785e-10,
+            "alternative": "greater"
+          },
+          "spyware-collect-stage": {
+            "b_candidate_only": 30,
+            "c_baseline_only": 0,
+            "discordant": 30,
+            "p_value": 9.313225746154785e-10,
+            "alternative": "greater"
+          },
+          "badusb-ducky": {
+            "b_candidate_only": 0,
+            "c_baseline_only": 0,
+            "discordant": 0,
+            "p_value": 1.0,
+            "alternative": "greater"
+          },
+          "injection-persistence": {
+            "b_candidate_only": 0,
+            "c_baseline_only": 0,
+            "discordant": 0,
+            "p_value": 1.0,
+            "alternative": "greater"
+          }
+        },
+        "rss_mb": 172.9
+      },
+      "audit_chain": {
+        "valid": true,
+        "entries_checked": 13,
+        "head": "3bb5fab707b13edb1e419f2ef74ebd2886a5d6861bc3e62ac365a5ce726a4ccf"
+      },
+      "audit_tamper_test": {
+        "performed": true,
+        "modified_entry": 6,
+        "detected": true,
+        "broken_at": 6
+      },
+      "n_ledger_entries": 13
+    },
+    {
+      "seed": 20261220,
+      "schema": {
+        "schema_version": "edr-v1",
+        "schema_hash": "985c8d38bbe78c87f835824dca0204ebcd8a1c10fb6dfce8100544b94a31b182",
+        "features": [
+          "n_events",
+          "event_rate",
+          "distinct_paths",
+          "n_file_create",
+          "n_file_modify",
+          "n_file_rename",
+          "n_file_delete",
+          "n_file_change",
+          "file_entropy_mean",
+          "distinct_ext_written",
+          "n_file_read",
+          "read_write_ratio",
+          "n_child_proc",
+          "n_keystrokes",
+          "keystroke_rate",
+          "min_keystroke_interval_ms",
+          "n_reg_write",
+          "n_startup_write"
+        ]
+      },
+      "log": [
+        "[seed 20261220] bootstrap v1 (benign-only RF), hash 9f263686b89c",
+        "[seed 20261220] ransomware: baseline 0/30 -> candidate 30/30; rule file_entropy_mean>=5.5; ACCEPTED (FPR 0.0)",
+        "[seed 20261220] spyware: baseline 0/30 -> candidate 30/30; rule n_file_read>=3.0; ACCEPTED (FPR 0.0)",
+        "[seed 20261220] badusb: candidate REJECTED {'mcnemar_p': 1.52587890625e-05, 'mcnemar_pass': True, 'detection_gain': 0.533, 'gain_pass': True, 'detection_rate': 0.533, 'detection_lcb': 0.361, 'lcb_pass': False, 'benign_fpr': 0.0, 'fpr_pass': True, 'exec_fail_rate': 0.0, 'exec_pass': True, 'operator_ok': True}",
+        "[seed 20261220] injection: candidate REJECTED {'mcnemar_p': 5.960464477539063e-08, 'mcnemar_pass': True, 'detection_gain': 0.8, 'gain_pass': True, 'detection_rate': 0.8, 'detection_lcb': 0.627, 'lcb_pass': False, 'benign_fpr': 0.0, 'fpr_pass': True, 'exec_fail_rate': 0.0, 'exec_pass': True, 'operator_ok': True}"
+      ],
+      "cases": [
+        {
+          "scenario": "ransom-fast-encrypt",
+          "family": "ransomware",
+          "criteria_hash": "6084ec5e19351ac753243104c1766731de8644b1d1e66b2d014055bf4de1d239",
+          "rule": {
+            "id": "RANSOM_ENTROPY",
+            "feature": "file_entropy_mean",
+            "threshold": 5.5
+          },
+          "baseline_detect": 0,
+          "candidate_detect": 30,
+          "n_trials": 30,
+          "decision": {
+            "passed": true,
+            "checks": {
+              "mcnemar_p": 9.313225746154785e-10,
+              "mcnemar_pass": true,
+              "detection_gain": 1.0,
+              "gain_pass": true,
+              "detection_rate": 1.0,
+              "detection_lcb": 0.886,
+              "lcb_pass": true,
+              "benign_fpr": 0.0,
+              "fpr_pass": true,
+              "exec_fail_rate": 0.0,
+              "exec_pass": true,
+              "operator_ok": true
+            },
+            "criteria_hash": "6084ec5e19351ac753243104c1766731de8644b1d1e66b2d014055bf4de1d239"
+          }
+        },
+        {
+          "scenario": "spyware-collect-stage",
+          "family": "spyware",
+          "criteria_hash": "6084ec5e19351ac753243104c1766731de8644b1d1e66b2d014055bf4de1d239",
+          "rule": {
+            "id": "SPYWARE_READS",
+            "feature": "n_file_read",
+            "threshold": 3.0
+          },
+          "baseline_detect": 0,
+          "candidate_detect": 30,
+          "n_trials": 30,
+          "decision": {
+            "passed": true,
+            "checks": {
+              "mcnemar_p": 9.313225746154785e-10,
+              "mcnemar_pass": true,
+              "detection_gain": 1.0,
+              "gain_pass": true,
+              "detection_rate": 1.0,
+              "detection_lcb": 0.886,
+              "lcb_pass": true,
+              "benign_fpr": 0.0,
+              "fpr_pass": true,
+              "exec_fail_rate": 0.0,
+              "exec_pass": true,
+              "operator_ok": true
+            },
+            "criteria_hash": "6084ec5e19351ac753243104c1766731de8644b1d1e66b2d014055bf4de1d239"
+          }
+        },
+        {
+          "scenario": "badusb-ducky",
+          "family": "badusb",
+          "criteria_hash": "6084ec5e19351ac753243104c1766731de8644b1d1e66b2d014055bf4de1d239",
+          "rule": {
+            "id": "BADUSB_KEYRATE",
+            "feature": "keystroke_rate",
+            "threshold": 50.0
+          },
+          "baseline_detect": 0,
+          "candidate_detect": 16,
+          "n_trials": 30,
+          "decision": {
+            "passed": false,
+            "checks": {
+              "mcnemar_p": 1.52587890625e-05,
+              "mcnemar_pass": true,
+              "detection_gain": 0.533,
+              "gain_pass": true,
+              "detection_rate": 0.533,
+              "detection_lcb": 0.361,
+              "lcb_pass": false,
+              "benign_fpr": 0.0,
+              "fpr_pass": true,
+              "exec_fail_rate": 0.0,
+              "exec_pass": true,
+              "operator_ok": true
+            },
+            "criteria_hash": "6084ec5e19351ac753243104c1766731de8644b1d1e66b2d014055bf4de1d239"
+          }
+        },
+        {
+          "scenario": "injection-persistence",
+          "family": "injection",
+          "criteria_hash": "6084ec5e19351ac753243104c1766731de8644b1d1e66b2d014055bf4de1d239",
+          "rule": {
+            "id": "INJECT_CHILDREN",
+            "feature": "n_child_proc",
+            "threshold": 3.75
+          },
+          "baseline_detect": 0,
+          "candidate_detect": 24,
+          "n_trials": 30,
+          "decision": {
+            "passed": false,
+            "checks": {
+              "mcnemar_p": 5.960464477539063e-08,
+              "mcnemar_pass": true,
+              "detection_gain": 0.8,
+              "gain_pass": true,
+              "detection_rate": 0.8,
+              "detection_lcb": 0.627,
+              "lcb_pass": false,
+              "benign_fpr": 0.0,
+              "fpr_pass": true,
+              "exec_fail_rate": 0.0,
+              "exec_pass": true,
+              "operator_ok": true
+            },
+            "criteria_hash": "6084ec5e19351ac753243104c1766731de8644b1d1e66b2d014055bf4de1d239"
+          }
+        }
+      ],
+      "final_test": {
+        "n_windows": 228,
+        "label_counts": {
+          "badusb": 50,
+          "benign": 61,
+          "injection": 35,
+          "ransomware": 42,
+          "spyware": 40
+        },
+        "versions": {
+          "v1-baseline": {
+            "bundle_hash": "9f263686b89cbf00526c52fa127dfdb6e80fd0fbcf9fa89dcd25738f5342396f",
+            "status": "active",
+            "rules": [],
+            "window": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "fpr": 0.0,
+              "tp_fp_tn_fn": [
+                0,
+                0,
+                61,
+                167
+              ]
+            },
+            "benign_window_fpr": 0.0,
+            "benign_windows": 61,
+            "per_scenario": {
+              "ransom-fast-encrypt": {
+                "family": "ransomware",
+                "technique": "T1486",
+                "detected": 0,
+                "n": 30,
+                "rate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.114
+                ],
+                "latency_median_s": null
+              },
+              "spyware-collect-stage": {
+                "family": "spyware",
+                "technique": "T1005",
+                "detected": 0,
+                "n": 30,
+                "rate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.114
+                ],
+                "latency_median_s": null
+              },
+              "badusb-ducky": {
+                "family": "badusb",
+                "technique": "T1200",
+                "detected": 0,
+                "n": 30,
+                "rate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.114
+                ],
+                "latency_median_s": null
+              },
+              "injection-persistence": {
+                "family": "injection",
+                "technique": "T1547",
+                "detected": 0,
+                "n": 30,
+                "rate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.114
+                ],
+                "latency_median_s": null
+              }
+            },
+            "cost": {
+              "eval_s": 0.011,
+              "ms_per_window": 0.046
+            }
+          },
+          "v-evolved": {
+            "bundle_hash": "14ab0c0d1fa0dd1dd5f618b08e58325578d7381f9f5bf53f260ca78361e201ff",
+            "status": "active",
+            "rules": [
+              "RANSOM_ENTROPY:file_entropy_mean>=5.5",
+              "SPYWARE_READS:n_file_read>=3.0"
+            ],
+            "window": {
+              "precision": 1.0,
+              "recall": 0.4611,
+              "f1": 0.6311,
+              "fpr": 0.0,
+              "tp_fp_tn_fn": [
+                77,
+                0,
+                61,
+                90
+              ]
+            },
+            "benign_window_fpr": 0.0,
+            "benign_windows": 61,
+            "per_scenario": {
+              "ransom-fast-encrypt": {
+                "family": "ransomware",
+                "technique": "T1486",
+                "detected": 30,
+                "n": 30,
+                "rate": 1.0,
+                "ci95": [
+                  0.886,
+                  1.0
+                ],
+                "latency_median_s": 0.375
+              },
+              "spyware-collect-stage": {
+                "family": "spyware",
+                "technique": "T1005",
+                "detected": 30,
+                "n": 30,
+                "rate": 1.0,
+                "ci95": [
+                  0.886,
+                  1.0
+                ],
+                "latency_median_s": 0.357
+              },
+              "badusb-ducky": {
+                "family": "badusb",
+                "technique": "T1200",
+                "detected": 0,
+                "n": 30,
+                "rate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.114
+                ],
+                "latency_median_s": null
+              },
+              "injection-persistence": {
+                "family": "injection",
+                "technique": "T1547",
+                "detected": 0,
+                "n": 30,
+                "rate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.114
+                ],
+                "latency_median_s": null
+              }
+            },
+            "cost": {
+              "eval_s": 0.01,
+              "ms_per_window": 0.044
+            }
+          },
+          "ABL-self-training": {
+            "bundle_hash": "0cfbabe40da4ee01fdcf3947d9c384c55e6047a00d2ad49aae8b1e62078f2d10",
+            "status": "candidate",
+            "rules": [],
+            "window": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "fpr": 0.0,
+              "tp_fp_tn_fn": [
+                0,
+                0,
+                61,
+                167
+              ]
+            },
+            "benign_window_fpr": 0.0,
+            "benign_windows": 61,
+            "per_scenario": {
+              "ransom-fast-encrypt": {
+                "family": "ransomware",
+                "technique": "T1486",
+                "detected": 0,
+                "n": 30,
+                "rate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.114
+                ],
+                "latency_median_s": null
+              },
+              "spyware-collect-stage": {
+                "family": "spyware",
+                "technique": "T1005",
+                "detected": 0,
+                "n": 30,
+                "rate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.114
+                ],
+                "latency_median_s": null
+              },
+              "badusb-ducky": {
+                "family": "badusb",
+                "technique": "T1200",
+                "detected": 0,
+                "n": 30,
+                "rate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.114
+                ],
+                "latency_median_s": null
+              },
+              "injection-persistence": {
+                "family": "injection",
+                "technique": "T1547",
+                "detected": 0,
+                "n": 30,
+                "rate": 0.0,
+                "ci95": [
+                  0.0,
+                  0.114
+                ],
+                "latency_median_s": null
+              }
+            },
+            "cost": {
+              "eval_s": 0.01,
+              "ms_per_window": 0.044
+            }
+          },
+          "ABL-verified-retrain": {
+            "bundle_hash": "e15bdf7360eacdbc1aad7817feb99f74b2f205368aa1724382180fed8ecaa3b4",
+            "status": "candidate",
+            "rules": [],
+            "window": {
+              "precision": 1.0,
+              "recall": 0.9701,
+              "f1": 0.9848,
+              "fpr": 0.0,
+              "tp_fp_tn_fn": [
+                162,
+                0,
+                61,
+                5
+              ]
+            },
+            "benign_window_fpr": 0.0,
+            "benign_windows": 61,
+            "per_scenario": {
+              "ransom-fast-encrypt": {
+                "family": "ransomware",
+                "technique": "T1486",
+                "detected": 30,
+                "n": 30,
+                "rate": 1.0,
+                "ci95": [
+                  0.886,
+                  1.0
+                ],
+                "latency_median_s": 0.375
+              },
+              "spyware-collect-stage": {
+                "family": "spyware",
+                "technique": "T1005",
+                "detected": 30,
+                "n": 30,
+                "rate": 1.0,
+                "ci95": [
+                  0.886,
+                  1.0
+                ],
+                "latency_median_s": 0.357
+              },
+              "badusb-ducky": {
+                "family": "badusb",
+                "technique": "T1200",
+                "detected": 30,
+                "n": 30,
+                "rate": 1.0,
+                "ci95": [
+                  0.886,
+                  1.0
+                ],
+                "latency_median_s": 0.344
+              },
+              "injection-persistence": {
+                "family": "injection",
+                "technique": "T1547",
+                "detected": 30,
+                "n": 30,
+                "rate": 1.0,
+                "ci95": [
+                  0.886,
+                  1.0
+                ],
+                "latency_median_s": 0.347
+              }
+            },
+            "cost": {
+              "eval_s": 0.012,
+              "ms_per_window": 0.052
+            }
+          }
+        },
+        "mcnemar_evolved_vs_v1": {
+          "ransom-fast-encrypt": {
+            "b_candidate_only": 30,
+            "c_baseline_only": 0,
+            "discordant": 30,
+            "p_value": 9.313225746154785e-10,
+            "alternative": "greater"
+          },
+          "spyware-collect-stage": {
+            "b_candidate_only": 30,
+            "c_baseline_only": 0,
+            "discordant": 30,
+            "p_value": 9.313225746154785e-10,
+            "alternative": "greater"
+          },
+          "badusb-ducky": {
+            "b_candidate_only": 0,
+            "c_baseline_only": 0,
+            "discordant": 0,
+            "p_value": 1.0,
+            "alternative": "greater"
+          },
+          "injection-persistence": {
+            "b_candidate_only": 0,
+            "c_baseline_only": 0,
+            "discordant": 0,
+            "p_value": 1.0,
+            "alternative": "greater"
+          }
+        },
+        "rss_mb": 99.5
+      },
+      "audit_chain": {
+        "valid": true,
+        "entries_checked": 13,
+        "head": "0d9e13a7c1d3e6c33c8a7fc1587280e814f513f8a75268b2ffe63927d81c6169"
+      },
+      "audit_tamper_test": {
+        "performed": true,
+        "modified_entry": 6,
+        "detected": true,
+        "broken_at": 6
+      },
+      "n_ledger_entries": 13
+    }
+  ],
+  "multiseed_stability": {
+    "ransomware": {
+      "decisions": [
+        true,
+        true,
+        true
+      ],
+      "identical": true
+    },
+    "spyware": {
+      "decisions": [
+        true,
+        true,
+        true
+      ],
+      "identical": true
+    },
+    "badusb": {
+      "decisions": [
+        false,
+        false,
+        false
+      ],
+      "identical": true
+    },
+    "injection": {
+      "decisions": [
+        false,
+        false,
+        false
+      ],
+      "identical": true
+    }
+  }
+}

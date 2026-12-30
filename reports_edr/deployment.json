@@ -1,0 +1,152 @@
+{
+  "dataset": "reports_edr/dataset.json",
+  "window_seconds": 1.0,
+  "overall_benign": {
+    "fpr": 0.0,
+    "ci95": [
+      0.0,
+      0.0033
+    ],
+    "alerts": 0,
+    "windows": 1155,
+    "false_alerts_per_hour": 0.0,
+    "false_alerts_per_endpoint_day": 0.0,
+    "false_alerts_per_day_ub95": 286.41,
+    "false_alerts_per_hour_ub95": 11.934
+  },
+  "per_workload": {
+    "archiving": {
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.052
+      ],
+      "alerts": 0,
+      "windows": 70,
+      "false_alerts_per_hour": 0.0,
+      "false_alerts_per_endpoint_day": 0.0
+    },
+    "backup_sync": {
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0542
+      ],
+      "alerts": 0,
+      "windows": 67,
+      "false_alerts_per_hour": 0.0,
+      "false_alerts_per_endpoint_day": 0.0
+    },
+    "coding": {
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.018
+      ],
+      "alerts": 0,
+      "windows": 209,
+      "false_alerts_per_hour": 0.0,
+      "false_alerts_per_endpoint_day": 0.0
+    },
+    "doc_editing": {
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.021
+      ],
+      "alerts": 0,
+      "windows": 179,
+      "false_alerts_per_hour": 0.0,
+      "false_alerts_per_endpoint_day": 0.0
+    },
+    "email_client": {
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0262
+      ],
+      "alerts": 0,
+      "windows": 143,
+      "false_alerts_per_hour": 0.0,
+      "false_alerts_per_endpoint_day": 0.0
+    },
+    "idle": {
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0756
+      ],
+      "alerts": 0,
+      "windows": 47,
+      "false_alerts_per_hour": 0.0,
+      "false_alerts_per_endpoint_day": 0.0
+    },
+    "media_playback": {
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.052
+      ],
+      "alerts": 0,
+      "windows": 70,
+      "false_alerts_per_hour": 0.0,
+      "false_alerts_per_endpoint_day": 0.0
+    },
+    "software_build": {
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0405
+      ],
+      "alerts": 0,
+      "windows": 91,
+      "false_alerts_per_hour": 0.0,
+      "false_alerts_per_endpoint_day": 0.0
+    },
+    "spreadsheet": {
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.0221
+      ],
+      "alerts": 0,
+      "windows": 170,
+      "false_alerts_per_hour": 0.0,
+      "false_alerts_per_endpoint_day": 0.0
+    },
+    "web_browsing": {
+      "fpr": 0.0,
+      "ci95": [
+        0.0,
+        0.034
+      ],
+      "alerts": 0,
+      "windows": 109,
+      "false_alerts_per_hour": 0.0,
+      "false_alerts_per_endpoint_day": 0.0
+    }
+  },
+  "resource": {
+    "ms_per_window": 0.0118,
+    "cpu_busy_fraction": 1.2e-05,
+    "rss_mb": 182.5,
+    "alert_latency_s": 1.0
+  },
+  "cross_host": {
+    "h0": {
+      "held_out_recall": 0.9961,
+      "held_out_benign_fpr": 0.0234,
+      "n_test": 892
+    },
+    "h1": {
+      "held_out_recall": 0.9901,
+      "held_out_benign_fpr": 0.0284,
+      "n_test": 894
+    },
+    "h2": {
+      "held_out_recall": 0.9943,
+      "held_out_benign_fpr": 0.047,
+      "n_test": 911
+    }
+  }
+}

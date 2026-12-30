@@ -1,0 +1,87 @@
+# Approved SAGE-EDR simulator catalogue. Only these scenarios can ever run. Simulators are fixed
+# Python functions in sage_edr/lab/simulators.py; they perform bounded, benign operations confined
+# to the allowlisted sandbox (and one removable HKCU lab key). No real malware is used.
+- id: ransom-fast-encrypt
+  name: Rapid file-encryption behaviour (ransomware)
+  technique: T1486
+  label: ransomware
+  simulator: ransomware_sim
+  description: >
+    Reads sandbox documents, overwrites them with high-entropy content and renames them to a lab
+    lock extension, then drops a ransom note. Reproduces the observable file-churn + entropy spike
+    of ransomware without any real encryption of user data.
+  preconditions: ["active simulation enabled", "sandbox seeded with documents"]
+  params:
+    - {name: n_files, type: int, default: 30, min: 10, max: 40}
+    - {name: delay_ms, type: int, default: 2, min: 0, max: 20}
+  limits: {max_files: 40, max_seconds: 8}
+  expected_observations: ["many file modifies/renames from one actor", "high mean write entropy",
+                          "a new dominant file extension"]
+  effect_criterion: "at least 60% of targeted files rewritten with high-entropy content"
+  cleanup: ["clean sandbox"]
+  stop_conditions: ["file budget reached", "time limit reached"]
+  reviewed_by: "project team (edr catalogue v1)"
+  reviewed_on: "2026-12-18"
+
+- id: spyware-collect-stage
+  name: Credential/document collection and staging (spyware)
+  technique: T1005
+  label: spyware
+  simulator: spyware_sim
+  description: >
+    Reads a decoy credential file and many documents and stages them into a single archive file.
+    Reproduces the read-heavy collection + staging behaviour of info-stealers.
+  preconditions: ["active simulation enabled", "sandbox seeded with documents"]
+  params:
+    - {name: n_files, type: int, default: 25, min: 10, max: 40}
+    - {name: delay_ms, type: int, default: 2, min: 0, max: 20}
+    - {name: min_staged_bytes, type: int, default: 2000, min: 500, max: 6000}
+  limits: {max_files: 40, max_seconds: 8}
+  expected_observations: ["many file reads from one actor", "a staging archive created",
+                          "credential file accessed"]
+  effect_criterion: "credential file read and at least min_staged_bytes staged"
+  cleanup: ["clean sandbox"]
+  stop_conditions: ["file budget reached", "time limit reached"]
+  reviewed_by: "project team (edr catalogue v1)"
+  reviewed_on: "2026-12-18"
+
+- id: badusb-ducky
+  name: HID keystroke injection (Rubber Ducky / BadUSB)
+  technique: T1200
+  label: badusb
+  simulator: ducky_sim
+  description: >
+    A simulated HID keyboard arrives and injects a scripted command at superhuman speed, which then
+    launches a benign payload child process. Reproduces the HID-arrival + burst-typing + spawn chain.
+  preconditions: ["active simulation enabled"]
+  params:
+    - {name: n_keys, type: int, default: 60, min: 20, max: 120}
+    - {name: keys_per_sec, type: int, default: 1000, min: 400, max: 1500}
+  limits: {max_keys: 120, max_seconds: 8}
+  expected_observations: ["new HID keyboard device", "very high keystroke rate",
+                          "payload child process spawned"]
+  effect_criterion: "keystroke burst followed by an executed payload child process"
+  cleanup: ["clean sandbox"]
+  stop_conditions: ["keystroke budget reached", "time limit reached"]
+  reviewed_by: "project team (edr catalogue v1)"
+  reviewed_on: "2026-12-18"
+
+- id: injection-persistence
+  name: Child-process spawning with autorun persistence (injection)
+  technique: T1547
+  label: injection
+  simulator: injection_sim
+  description: >
+    Spawns benign child processes and writes autorun persistence (a sandbox startup-folder entry and
+    a removable HKCU lab Run value). Reproduces the spawn + persistence behaviour of implants.
+  preconditions: ["active simulation enabled"]
+  params:
+    - {name: n_children, type: int, default: 3, min: 1, max: 6}
+    - {name: delay_ms, type: int, default: 5, min: 0, max: 30}
+  limits: {max_children: 6, max_seconds: 8}
+  expected_observations: ["new child processes", "startup-folder entry", "HKCU Run value"]
+  effect_criterion: "child process spawned and a persistence entry written"
+  cleanup: ["clean sandbox", "delete lab registry key"]
+  stop_conditions: ["child budget reached", "time limit reached"]
+  reviewed_by: "project team (edr catalogue v1)"
+  reviewed_on: "2026-12-18"
